@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Agent List
+{% endblock %}
+
+{% block content %}
+
+<div style="padding:20px;">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+
+        <h2>Agent List</h2>
+
+        <a href="{% url 'agent_add' %}"
+           style="background:#0d6efd;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">
+            + Add Agent
+        </a>
+
+    </div>
+
+    <table border="1" cellspacing="0" cellpadding="10" width="100%">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for agent in agents %}
+
+            <tr>
+                <td>{{ agent.id }}</td>
+                <td>{{ agent.name }}</td>
+                <td>{{ agent.phone }}</td>
+                <td>{{ agent.email }}</td>
+                <td>{{ agent.address }}</td>
+                <td>{{ agent.created_at }}</td>
+            </tr>
+
+        {% empty %}
+
+            <tr>
+                <td colspan="6" style="text-align:center;">
+                    No Agent Found
+                </td>
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

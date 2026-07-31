@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Delete Passport
+{% endblock %}
+
+{% block content %}
+
+<div style="max-width:600px; margin:40px auto; background:white; padding:30px; border-radius:10px;">
+
+    <h2>Delete Passport</h2>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ passport.full_name }}</strong> ?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            style="background:#dc3545; color:white; padding:10px 20px; border:none; border-radius:5px;">
+
+            Yes, Delete
+
+        </button>
+
+        <a href="{% url 'passport_detail' passport.id %}"
+           style="margin-left:15px; text-decoration:none;">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

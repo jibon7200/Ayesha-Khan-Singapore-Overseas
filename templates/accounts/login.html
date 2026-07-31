@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+
+<div style="max-width:400px; margin:50px auto; background:#fff; padding:30px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+
+    <h2 style="text-align:center; margin-bottom:20px;">
+        Login
+    </h2>
+{% if error %}
+<div style="background:#f8d7da;color:#842029;padding:10px;margin-bottom:15px;border-radius:5px;">
+    {{ error }}
+</div>
+{% endif %}
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom:15px;">
+            <label>Username</label>
+            <input type="text"
+                   name="username"
+                   style="width:100%; padding:10px;">
+        </div>
+
+        <div style="margin-bottom:20px;">
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   style="width:100%; padding:10px;">
+        </div>
+
+        <button type="submit"
+                style="width:100%; padding:10px; background:#0d6efd; color:white; border:none;">
+            Login
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

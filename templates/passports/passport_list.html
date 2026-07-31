@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Passport List
+{% endblock %}
+
+{% block content %}
+
+<div style="padding:20px;">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+
+        <h2>Passport List</h2>
+
+        <a href="{% url 'passport_add' %}"
+           style="background:#0d6efd;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">
+            + Add Passport
+        </a>
+
+    </div>
+    <form method="GET" style="margin-bottom:20px; display:flex; gap:10px;">
+
+    <input
+        type="text"
+        name="q"
+        value="{{ query }}"
+        placeholder="Search by Name, Passport Number or Agent"
+        style="flex:1; padding:10px; border:1px solid #ccc; border-radius:5px;">
+
+    <button
+        type="submit"
+        style="background:#0d6efd; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">
+
+        Search
+
+    </button>
+
+</form>
+
+    <table border="1" cellspacing="0" cellpadding="10" width="100%">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Agent</th>
+                <th>Full Name</th>
+                <th>Passport No</th>
+                <th>Date of Birth</th>
+                <th>Issue Date</th>
+                <th>Expiry Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for passport in passports %}
+
+        <tr>
+            <td>{{ passport.id }}</td>
+            <td>{{ passport.agent.name }}</td>
+            <td>
+  <a href="{% url 'passport_detail' passport.id %}">
+    {{ passport.full_name }}
+  </a>
+</td>
+            
+            <td>{{ passport.passport_number }}</td>
+            <td>{{ passport.date_of_birth }}</td>
+            <td>{{ passport.issue_date }}</td>
+            <td>{{ passport.expiry_date }}</td>
+            <td>
+
+{% if passport.expiry_status == "Valid" %}
+
+<span style="background:#198754;color:white;padding:5px 10px;border-radius:20px;">
+    Valid
+</span>
+
+{% elif passport.expiry_status == "Expiring Soon" %}
+
+<span style="background:#ffc107;color:black;padding:5px 10px;border-radius:20px;">
+    Expiring Soon
+</span>
+
+{% else %}
+
+<span style="background:#dc3545;color:white;padding:5px 10px;border-radius:20px;">
+    Expired
+</span>
+
+{% endif %}
+
+</td>
+<td>
+
+<a href="{% url 'passport_detail' passport.id %}"
+   style="background:#0d6efd;color:white;padding:6px 10px;text-decoration:none;border-radius:4px;">
+    View
+</a>
+
+<a href="{% url 'passport_edit' passport.id %}"
+   style="background:#198754;color:white;padding:6px 10px;text-decoration:none;border-radius:4px;margin-left:5px;">
+    Edit
+</a>
+
+<a href="{% url 'passport_delete' passport.id %}"
+   style="background:#dc3545;color:white;padding:6px 10px;text-decoration:none;border-radius:4px;margin-left:5px;">
+    Delete
+</a>
+
+</td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="9" style="text-align:center;">
+                No Passport Found
+            </td>
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

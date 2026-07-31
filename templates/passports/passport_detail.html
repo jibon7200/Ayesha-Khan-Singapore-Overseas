@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Passport Details
+{% endblock %}
+
+{% block content %}
+
+<div style="max-width:800px; margin:30px auto; background:white; padding:25px; border-radius:10px;">
+
+    <h2>Passport Details</h2>
+
+    <hr>
+
+    <p><strong>Agent:</strong> {{ passport.agent.name }}</p>
+
+    <p><strong>Full Name:</strong> {{ passport.full_name }}</p>
+
+    <p><strong>Passport Number:</strong> {{ passport.passport_number }}</p>
+
+    <p><strong>Date of Birth:</strong> {{ passport.date_of_birth }}</p>
+
+    <p><strong>Issue Date:</strong> {{ passport.issue_date }}</p>
+
+    <p><strong>Expiry Date:</strong> {{ passport.expiry_date }}</p>
+
+    <br>
+    <a href="{% url 'passport_edit' passport.id %}"
+   style="display:inline-block; background:#198754; color:white; padding:10px 16px; text-decoration:none; border-radius:5px; margin-bottom:15px;">
+    ✏️ Edit Passport
+</a>
+<a href="{% url 'passport_delete' passport.id %}"
+   style="display:inline-block; background:#dc3545; color:white; padding:10px 16px; text-decoration:none; border-radius:5px; margin-left:10px;">
+    🗑️ Delete Passport
+</a>
+
+<br><br>
+
+<br><br>
+
+    <a href="{% url 'passport_list' %}">
+        ← Back to Passport List
+    </a>
+
+</div>
+
+{% endblock %}

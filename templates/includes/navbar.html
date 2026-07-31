@@ -1,0 +1,14 @@
+<nav style="display:flex;justify-content:space-between;align-items:center;padding:0 20px;">
+    <h2>Ayesha Khan Singapore Overseas</h2>
+
+    {% if user.is_authenticated %}
+        <div>
+            Welcome, <strong>{{ user.username }}</strong>
+
+            <a href="{% url 'logout' %}"
+               style="margin-left:15px;color:white;text-decoration:none;">
+                Logout
+            </a>
+        </div>
+    {% endif %}
+</nav>
