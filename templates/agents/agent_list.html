@@ -19,6 +19,35 @@ Agent List
 
     </div>
 
+    <form method="GET" style="margin-bottom:20px; display:flex; gap:10px;">
+
+    <input
+        type="text"
+        name="search"
+        value="{{ search|default:'' }}"
+        placeholder="Search by Agent Name..."
+        style="padding:10px; width:300px; border:1px solid #ccc; border-radius:5px;"
+    >
+
+    <button
+        type="submit"
+        style="padding:10px 20px; background:#198754; color:white; border:none; border-radius:5px; cursor:pointer;">
+        Search
+    </button>
+
+    <a
+        href="{% url 'agent_list' %}"
+        style="padding:10px 20px; background:#6c757d; color:white; text-decoration:none; border-radius:5px;">
+        Reset
+    </a>
+
+</form>
+<div style="margin:15px 0; padding:10px 15px; background:#f8f9fa; border-left:4px solid #198754; border-radius:5px;">
+
+    <strong>Total Agents:</strong> {{ agents|length }}
+
+</div>
+
     <table border="1" cellspacing="0" cellpadding="10" width="100%">
 
         <thead>
@@ -48,7 +77,7 @@ Agent List
         {% empty %}
 
             <tr>
-                <td colspan="6" style="text-align:center;">
+                <td colspan="100%" style="text-align:center; padding:20px; color:#6c757d;">
                     No Agent Found
                 </td>
             </tr>

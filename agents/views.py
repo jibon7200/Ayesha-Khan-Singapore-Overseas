@@ -4,12 +4,17 @@ from .forms import AgentForm
 
 
 def agent_list(request):
+    search = request.GET.get("search")
+ 
     agents = Agent.objects.all().order_by("-created_at")
-
+ 
+    if search:
+     agents = agents.filter(name__icontains=search)
+ 
     context = {
-        "agents": agents
-    }
-
+     "agents": agents,
+     "search": search,
+ }
     return render(request, "agents/agent_list.html", context)
 
 

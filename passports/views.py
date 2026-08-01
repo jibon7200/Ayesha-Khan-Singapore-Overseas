@@ -23,6 +23,7 @@ def passport_list(request):
         "passports": passports,
         "query": query,
     }
+    
 
     return render(request, "passports/passport_list.html", context)
 

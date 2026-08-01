@@ -36,6 +36,11 @@ Passport List
     </button>
 
 </form>
+<div style="margin:15px 0; padding:10px 15px; background:#f8f9fa; border-left:4px solid #0d6efd; border-radius:5px;">
+
+    <strong>Total Passports:</strong> {{ passports|length }}
+
+</div>
 
     <table border="1" cellspacing="0" cellpadding="10" width="100%">
 
@@ -98,17 +103,33 @@ Passport List
 <a href="{% url 'passport_detail' passport.id %}"
    style="background:#0d6efd;color:white;padding:6px 10px;text-decoration:none;border-radius:4px;">
     View
+    border-radius:5px;
+margin-right:5px;
+display:inline-block;
+font-size:13px;
+font-weight:bold;
 </a>
 
 <a href="{% url 'passport_edit' passport.id %}"
    style="background:#198754;color:white;padding:6px 10px;text-decoration:none;border-radius:4px;margin-left:5px;">
     Edit
+    border-radius:5px;
+margin-right:5px;
+display:inline-block;
+font-size:13px;
+font-weight:bold;
 </a>
 
 <a href="{% url 'passport_delete' passport.id %}"
    style="background:#dc3545;color:white;padding:6px 10px;text-decoration:none;border-radius:4px;margin-left:5px;">
     Delete
+    border-radius:5px;
+margin-right:5px;
+display:inline-block;
+font-size:13px;
+font-weight:bold;
 </a>
+
 
 </td>
         </tr>
@@ -116,7 +137,7 @@ Passport List
         {% empty %}
 
         <tr>
-            <td colspan="9" style="text-align:center;">
+            <td colspan="100%" style="text-align:center; padding:20px; color:#6c757d;">
                 No Passport Found
             </td>
         </tr>

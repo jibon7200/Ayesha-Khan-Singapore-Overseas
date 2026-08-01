@@ -6,8 +6,195 @@ Dashboard
 
 {% block content %}
 
-<h1>Welcome to Ayesha Khan Singapore Overseas</h1>
+<div style="background:#0d6efd;color:white;padding:25px;border-radius:10px;margin-bottom:25px;">
 
-<p>Visa & Passport Management System</p>
+    <h1 style="margin:0;">
+        Ayesha Khan Singapore Overseas
+    </h1>
 
+    <p style="margin-top:10px;font-size:18px;">
+        Visa & Passport Management System Dashboard
+    </p>
+
+</div>
+
+<div style="background:#ffffff; border:1px solid #ddd; border-radius:10px; padding:20px; margin-bottom:25px;">
+
+    <h2 style="margin-top:0;">
+        Welcome, {{ request.user.username }} 👋
+    </h2>
+
+    <p>
+        Welcome to the Ayesha Khan Singapore Overseas Management System.
+        From this dashboard you can manage Agents, Passports and Documents efficiently.
+    </p>
+
+</div>
+
+<div style="background:#f8f9fa; border-left:5px solid #0d6efd; padding:15px; margin-bottom:25px; border-radius:8px;">
+
+    <strong>Today's Date:</strong> {{ today }}
+
+</div>
+
+<hr>
+<div style="margin-bottom:20px;">
+    <a href="{% url 'agent_list' %}"
+       style="padding:10px 20px; background:#007bff; color:white; text-decoration:none; border-radius:5px; margin-right:10px;">
+        Agents
+    </a>
+
+    <a href="{% url 'passport_list' %}"
+       style="padding:10px 20px; background:#28a745; color:white; text-decoration:none; border-radius:5px; margin-right:10px;">
+        Passports
+    </a>
+
+    <a href="{% url 'document_list' %}"
+       style="padding:10px 20px; background:#fd7e14; color:white; text-decoration:none; border-radius:5px;">
+        Documents
+    </a>
+</div>
+<div style="display:flex; gap:20px; flex-wrap:wrap; margin:25px 0;">
+
+    <div style="flex:1; min-width:220px; background:linear-gradient(135deg,#0d6efd,#4a8cff); color:white; padding:25px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
+
+        <h3 style="margin:0;">👨‍💼 Total Agents</h3>
+
+        <h1 style="margin-top:15px; font-size:40px;">
+            {{ total_agents }}
+        </h1>
+
+    </div>
+
+    <div style="flex:1; min-width:220px; background:linear-gradient(135deg,#198754,#39b36b); color:white; padding:25px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
+
+        <h3 style="margin:0;">🛂 Total Passports</h3>
+
+        <h1 style="margin-top:15px; font-size:40px;">
+            {{ total_passports }}
+        </h1>
+
+    </div>
+
+    <div style="flex:1; min-width:220px; background:linear-gradient(135deg,#dc3545,#ff6b7b); color:white; padding:25px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,.15);">
+
+        <h3 style="margin:0;">📄 Total Documents</h3>
+
+        <h1 style="margin-top:15px; font-size:40px;">
+            {{ total_documents }}
+        </h1>
+
+    </div>
+
+</div>
+
+<h2>Recent Passports</h2>
+
+<table style="width:100%; border-collapse:collapse; margin-bottom:30px; background:#ffffff; box-shadow:0 2px 8px rgba(0,0,0,.1);"></table>
+    <thead>
+    <tr style="background: #0d6efd; color: white;">
+            <thstyle="padding:12px;">Passport Holder</thstyle="padding:12px;">
+            <thstyle="padding:12px;">Passport Number</thstyle="padding:12px;">
+            <thstyle="padding:12px;">Expiry Date</thstyle="padding:12px;">
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for passport in recent_passports %}
+        <tr>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ passport.full_name }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ passport.passport_number }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ passport.expiry_date }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" style="text-align:center;">
+                No Recent Passports Found
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Recent Documents</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+    <thead>
+    <tr style="background: #0d6efd; color: white;">
+            <th>Passport Holder</th>
+            <th>Document Type</th>
+            <th>Uploaded Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for document in recent_documents %}
+        <tr>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ document.passport.full_name }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ document.document_type }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ document.uploaded_at }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" style="text-align:center;">
+                No Recent Documents Found
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h2>Passports Expiring Within 30 Days</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <thstyle="padding:12px;">Passport Holder</thstyle="padding:12px;">
+            <thstyle="padding:12px;">Passport Number</thstyle="padding:12px;">
+            <thstyle="padding:12px;">Expiry Date</thstyle="padding:12px;">
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for passport in expiring_passports %}
+        <tr>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ passport.full_name }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ passport.passport_number }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ passport.expiry_date }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" style="text-align:center;">
+                No Passports Expiring Within 30 Days
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h2>Expired Passports</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+    <thead>
+    <tr style="background: #0d6efd; color: white;">
+            <thstyle="padding:12px;">Passport Holder</thstyle="padding:12px;">
+            <thstyle="padding:12px;">Passport Number</thstyle="padding:12px;">
+            <thstyle="padding:12px;">Expiry Date</thstyle="padding:12px;">
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for passport in expired_passports %}
+        <tr>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ passport.full_name }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ passport.passport_number }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+            <tdstyle="padding:10px; border-bottom:1px solid #ddd;>{{ passport.expiry_date }}</tdstyle="padding:10px; border-bottom:1px solid #ddd;>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" style="text-align:center;">
+                No Expired Passports Found
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 {% endblock %}

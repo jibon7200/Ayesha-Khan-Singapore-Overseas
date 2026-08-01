@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Document Details
+{% endblock %}
+
+{% block content %}
+
+<div style="max-width:700px; margin:30px auto; background:white; padding:25px; border-radius:10px;">
+
+    <h2>Document Details</h2>
+
+    <hr>
+
+    <p><strong>Passport Holder:</strong> {{ document.passport.full_name }}</p>
+
+    <p><strong>Document Type:</strong> {{ document.document_type }}</p>
+
+    <p><strong>Uploaded At:</strong> {{ document.uploaded_at }}</p>
+
+    <p>
+        <strong>File:</strong>
+        <a href="{{ document.file.url }}" target="_blank">
+            View / Download
+        </a>
+    </p>
+
+    <br>
+
+    <a href="{% url 'document_list' %}">
+        ← Back to Document List
+    </a>
+
+</div>
+
+{% endblock %}
